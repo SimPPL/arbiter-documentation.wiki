@@ -53,3 +53,4 @@ The cloud team had a better understanding for the first approach while the backe
 
 #### Using AWS Glue
 
+#### Using DuckDB
