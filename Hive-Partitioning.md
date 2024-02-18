@@ -132,3 +132,34 @@ Note: Script 2 must be run for each table individually for successful partitioni
 ### Using DuckDB -
 
 ## After Hive Partitioning
+
+### Performance Comparison: Normal Data vs. Partitioned Data
+
+In this analysis, we compared the query performance between accessing normal data and partitioned data for the `tweets_check` table in the **TruthSocial dataset**. By executing queries on both types of data and measuring the time taken to retrieve results, we aimed to assess the impact of Hive partitioning on query efficiency.
+
+#### Query Execution
+1. Query on Normal Data
+
+```
+start = '2022-11-01'
+end = '2022-11-30'
+file_path_1 = r's3://arbiter.datasets/data/truthsocial_data/tweets_check/*.parquet'
+query = f"""SELECT * FROM read_parquet('{file_path2}') WHERE created_at BETWEEN '{start}' AND '{end}';"""
+```
+
+2. Query on Partitioned Data
+
+```
+file_path = r's3://arbiter.datasets/partitioned-data/truthsocial_data/tweets_check/*/*/*.parquet'
+query = f"""SELECT * as tweets FROM read_parquet('{file_path}', hive_partitioning=1) WHERE year=2022 AND month=11;"""
+```
+
+#### Observations
+
+The query execution times were as follows:
+- For normal data: 34.87 seconds
+- For partitioned data: 3.46 seconds
+
+#### Conclusion
+
+The performance comparison reveals a significant improvement in query execution time when accessing partitioned data compared to normal data. By leveraging Hive partitioning, the query execution time is **reduced by approximately 90.08%** 🎉, highlighting a substantial enhancement in efficiency. This underscores the importance and highlights the efficiency gains achieved through hive partitioning, making it a valuable technique for optimizing query performance in large datasets.
