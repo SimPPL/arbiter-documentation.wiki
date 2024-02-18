@@ -49,10 +49,86 @@ To achieve the hive partitioning file structure, we had thought of two ways:
 
   2. Using DuckDB - In this approach we thought of fetching the entire data from AWS S3, reconstructing the tables, extracting month wise data and storing the data in the new file structure format.
 
-The cloud team had a better understanding for the first approach while the backend team had a better understanding for the second approach. Since the backend team already had a lot of work, we decided that the cloud team should go ahead with the first approach.
+The cloud team had a better understanding for the first approach while the backend team had a better understanding for the second approach. Since the backend team already had a lot of work, we decided that the cloud team should go ahead with the first approach. Following are the detailed descriptions of each method followed.
 
-#### Using AWS Glue
+### Using AWS Glue -
 
-#### Using DuckDB
+For the hive partitioning process using AWS Glue, the cloud team wrote a script which involves two main subparts, Script 1 and Script 2.
+
+- ##### Script 1: Determining Date Range
+
+Script 1 is responsible for determining the date range within the dataset, essential for defining partition boundaries. Here is a shorthand pseudocode to understand the logic -
+
+```
+dataset = 'bluesky_social'
+table_names = ["likes"]
+
+for table_name in table_names:
+    # SQL Query to find time range
+    SqlQuery172 = "SELECT MIN(date) AS min_date, MAX(date) AS max_date FROM myDataSource GROUP BY EXTRACT(year FROM date) HAVING COUNT(*) >= 3"
+    
+    # Execute SQL query
+    SQLQuery_node1703166571931 = ExecuteSQL(SqlQuery172)
+    
+    # Write result to Amazon S3
+    WriteToS3(SQLQuery_node1703166571931, f"s3://arbiter.datasets/partitioned-data/{dataset}/{table_name}/test/time-range/")
+
+# Commit the job
+CommitJob()
+
+```
+
+In simpler terms, Script 1 performs the following steps:
+
+1. It queries the Google BigQuery dataset to determine the minimum and maximum dates available.
+2. The retrieved date range is written to Amazon S3 in a specified format.
+3. Once completed, the job is committed, finalizing the process.
+
+:warning: This pseudo code simplifies the script by removing specific Glue and Spark context details and focuses on the **core logic** of determining the date range and writing it to Amazon S3. Implemented script can be found on the AWS Dashboard --> AWS Glue --> ETL Jobs --> Notebooks --> Hive Partitioning
+
+- ##### Script 2: Actual Data Partitioning
+
+With the date range determined, proceed to Script 2 for actual data partitioning. This script iterates through each month within the date range and creates partitions accordingly. 
+
+```
+# Initialize dataset and table_name variables
+dataset = 'bluesky_social'
+table_name = "likes"
+
+# Define minimum and maximum dates
+min_date = '2014-01-01'
+max_date = '2024-09-11'
+
+# Calculate number of months
+no_of_months = calculate_months(min_date, max_date)
+
+# Iterate through each month
+for i in range(0, no_of_months):
+    # Calculate from_date and to_date for the current month
+    from_date, to_date = calculate_month_range(min_date, i)
+
+    # Execute SQL query to fetch data within the specified date range
+    query_result = execute_sql_query(from_date, to_date)
+
+    # Write the retrieved data to Amazon S3 with appropriate partitioning
+    write_to_s3(query_result, dataset, table_name, from_date, to_date)
+
+# Commit the job
+commit_job()
+```
+
+In simpler terms, Script 2 performs the following steps:
+
+1. It iterates through each month within a specified date range.
+2. For each month, it calculates the start and end dates.
+3. It executes an SQL query to fetch data within that month's date range.
+4. The retrieved data is written to Amazon S3 in a partitioned format.
+5. Finally, the job is committed to finalize the partitioning process.
+
+Note: Script 2 must be run for each table individually for successful partitioning.
+
+:warning: This pseudocode abstracts away specific implementation details and purely focuses on the **core logic** of Script 2. Implemented script can be found on the AWS Dashboard --> AWS Glue --> ETL Jobs --> Notebooks --> Hive Partitioning
+
+### Using DuckDB -
 
 ## After Hive Partitioning
