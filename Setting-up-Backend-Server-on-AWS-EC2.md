@@ -31,6 +31,6 @@ Now you will be connected to the EC2 instance.
 2. Run the cmd `sudo apt update && sudo apt upgrade`
 3. Press enter if any prompts pop up
 4. This cmd updated the entire system 
-5. Run the cmd 'sudo apt install gunicorn && sudo apt install supervisior'
+5. Run the cmd `sudo apt install gunicorn && sudo apt install supervisior`
 
 ### Setting up the backend server
