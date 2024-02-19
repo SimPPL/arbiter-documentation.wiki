@@ -137,6 +137,41 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
 
 ### Supervisor & Gunicorn Configuration
 
+1. Connect to the EC2 instance using your terminal
+2. ```bash
+   cd /etc/supervisor/conf.d/
+   ```
+3. ```bash
+   sudo touch gunicorn.conf
+   ```
+4. ```bash
+   sudo nano gunicorn.conf
+   ```
+   ```
+   [program:gunicorn]
+   directory=/home/ubuntu/arbiter-backend/arbiter
+   command=/home/ubuntu/env/bin/gunicorn --workers 3 --bind unix:/home/ubuntu/arbiter-backend/arbiter/app.sock arbiter.wsgi:application  
+   autostart=true
+   autorestart=true
+   stderr_logfile=/var/log/gunicorn/gunicorn.err.log
+   stdout_logfile=/var/log/gunicorn/gunicorn.out.log
+   
+   [group:guni]
+   programs:gunicorn
+   ```
+5. ```bash
+   sudo mkdir /var/log/gunicorn
+   ```
+6. ```bash
+   sudo supervisorctl reread
+   ```
+7. ```bash
+   sudo supervisorctl update
+   ```
+8. ```bash
+   sudo supervisorctl status
+   ```
+
 ***
 
 ### Assigning IP Address
