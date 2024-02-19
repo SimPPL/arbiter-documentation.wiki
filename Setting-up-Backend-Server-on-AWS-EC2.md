@@ -31,6 +31,13 @@ Now you will be connected to the EC2 instance.
 2. Run the cmd `sudo apt update && sudo apt upgrade`
 3. Press enter if any prompts pop up
 4. This cmd updated the entire system 
-5. Run the cmd `sudo apt install gunicorn && sudo apt install supervisior`
+5. Install nginx using the cmd `sudo apt install -y nginx` (Press enter if any prompts pop up)
+6. Install supervisor via the cmd `sudo apt install -y supervisor` (Press enter if any prompts pop up)
+6. Run the cmd `sudo apt install -y python3-env` (Press enter if any prompts pop up)
+7. Create a virtual environment using the cmd `python3 -m venv env`
+8. Activate the virtual environment with the cmd `source env/bin/activate`
+9. Install gunicorn by running the cmd `pip install gunicorn`
+
+Our EC2 instance is all setup and ready to host our backend server.
 
 ### Setting up the backend server
