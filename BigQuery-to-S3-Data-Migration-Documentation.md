@@ -118,6 +118,7 @@ This is an example of such an output.
 ![BigQuery to S3 Data Migration - Step 24](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/60d9e37a-81a8-4c0e-ada3-5fb6c3cb9412)
 
 **Step 25:** Choose the secret previously created by you  
+Here, we use the "Big_Query_Service_Account_Key" secret created for data migration.
 
 ![BigQuery to S3 Data Migration - Step 25](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/3b4015de-0b18-4468-9f77-d384a257742e)
 
@@ -148,9 +149,9 @@ This is an example of such an output.
 
 **Step 32:** You can create a custom transfer job using "Visual ETL" or "Script editor"  
 
-![BigQuery to S3 Data Migration - Step 32a](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/67a7760f-f8df-4208
+![BigQuery to S3 Data Migration - Step 32a](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/67a7760f-f8df-4208-8677-ec32b21df80c)
 ![BigQuery to S3 Data Migration - Step 32b](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/a6293bd4-5dcd-44c5-96a0-008a72339fdc)
--8677-ec32b21df80c)
+
 
 **Step 33:** Under 'Your Jobs', click on "truthsocial_data-transfer"  
 This is a script already created for migration. Few parameters need to be changed in the created script based on the dataset or table to be transferred. **Following steps will demonstrate this in detail.**  
@@ -158,7 +159,8 @@ This is a script already created for migration. Few parameters need to be change
 ![BigQuery to S3 Data Migration - Step 33](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/19c572a2-07eb-43d2-85ac-4f9dd0e3b875)
 
 **Step 34:** Edit 'connectionName' for the GoogleBigQuery node, if you created a new connection
-  
+Else, let it be 'Big Query Connection' as shown.
+
 ![BigQuery to S3 Data Migration - Step 34](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/627d9b56-0f7c-4f78-9cbf-1a09eed6075e)
 
 **Step 35:** Navigate to the Google Cloud Console  
@@ -170,7 +172,6 @@ This is a script already created for migration. Few parameters need to be change
 ![BigQuery to S3 Data Migration - Step 36](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b061fad8-d27b-4739-ac14-88c6d50826ca)
 
 **Step 37:** Click on the project name shown at the top 
-
  
 ![BigQuery to S3 Data Migration - Step 37](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/7ac0ec18-44dd-43a9-822b-e9711d86b9c6)
 
@@ -181,7 +182,6 @@ The parent project ID is "infinite-rope-363317" in our case.
 
 **Step 39:** Paste the copied ID in the "parentProject" field in the script on AWS 
 
- 
 ![BigQuery to S3 Data Migration - Step 39](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b95c2a04-fb00-4e44-b048-c071c41a839f)
 
 **Step 40:** Go back to GCP & copy the name of the dataset to be transferred  
@@ -190,7 +190,6 @@ Here "bluesky_social" is the dataset name.
 ![BigQuery to S3 Data Migration - Step 40](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/1a38c7af-b75b-4512-859e-a21b6f5629b0)
 
 **Step 41:** Paste the dataset's name under 'connection_options' for the BiqQuery Node in the AWS Glue Script
-
   
 ![BigQuery to S3 Data Migration - Step 41](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/ab84cf0c-460c-4df2-895f-332f9bc46573)
 
