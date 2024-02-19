@@ -106,14 +106,13 @@ This is an example of such an output.
 
 **Step 22:** Find "Google BigQuery" in the Data Sources  
 
-![BigQuery to S3 Data Migration - Step 22](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b7741b4c-65b2-4c6b-bdfb-369f7c4fff3a)
+![BigQuery to S3 Data Migration - Step 22](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/6cacc23c-82ea-4e1e-844f-3d5c8d00b2fa)
 
 **Step 23:** Click "Next"  
 
 ![BigQuery to S3 Data Migration - Step 23](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/ab5e304a-48f1-4b78-b8db-16a57bb8eebe)
 
 **Step 24:** Click "Choose one secret" to choose an AWS Secret 
-
  
 ![BigQuery to S3 Data Migration - Step 24](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/60d9e37a-81a8-4c0e-ada3-5fb6c3cb9412)
 
@@ -141,7 +140,7 @@ Here, we use the "Big_Query_Service_Account_Key" secret created for data migrati
 ### Data Migration using AWS Glue
 **Step 30:** Search for & click "AWS Glue"  
 
-![BigQuery to S3 Data Migration - Step 30](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/f968960a-a633-4a81-8dcf-0520f8a8b3bd)
+![BigQuery to S3 Data Migration - Step 30](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/28338e85-e6a5-4383-866c-edcb88a22f28)
 
 **Step 31:** Go to "ETL jobs"  
 
@@ -163,7 +162,6 @@ Else, let it be 'Big Query Connection' as shown.
 
 ![BigQuery to S3 Data Migration - Step 34](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/278d360a-732e-4d0d-bcb7-07448016bfc1)
 
-
 **Step 35:** Search and open "BigQuery"  
 
 ![BigQuery to S3 Data Migration - Step 35](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b061fad8-d27b-4739-ac14-88c6d50826ca)
@@ -176,7 +174,6 @@ Else, let it be 'Big Query Connection' as shown.
 The parent project ID is "infinite-rope-363317" in our case.  
 
 ![BigQuery to S3 Data Migration - Step 37](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/556fd9aa-5280-426f-bcdc-7f86474b14a4)
-
 
 **Step 38:** Paste the copied ID in the "parentProject" field in the script on AWS 
 
