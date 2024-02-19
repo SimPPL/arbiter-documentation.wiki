@@ -111,5 +111,36 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
 
 ***
 
-### Hosting Backend Server on EC2
+### Cloning the Repository
 
+1. Connect to the EC2 instance using your terminal
+2. Activate the virtual environment
+    ```bash
+    source env/bin/activate
+    ```
+3. Clone the GitHub Repository
+    ```bash
+    git clone git@github.com:SimPPL/arbiter-backend.git
+    ```
+4. Install dependencies 
+   ```bash
+   cd arbiter-backend
+   pip install -r requirements.txt
+   ```
+5. Head to the report directory
+   ```bash
+   cd arbiter/report
+   ```
+6. Create a .env file as per example
+
+***
+
+### Supervisor & Gunicorn Configuration
+
+***
+
+### Assigning IP Address
+
+***
+
+### Nginx Configuration
