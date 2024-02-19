@@ -59,7 +59,7 @@ For the hive partitioning process using AWS Glue, the cloud team wrote a script 
 
 Script 1 is responsible for determining the date range within the dataset, essential for defining partition boundaries. Here is a shorthand pseudocode to understand the logic -
 
-```
+```python
 dataset = 'bluesky_social'
 table_names = ["likes"]
 
@@ -90,7 +90,7 @@ In simpler terms, Script 1 performs the following steps:
 
 With the date range determined, proceed to Script 2 for actual data partitioning. This script iterates through each month within the date range and creates partitions accordingly. 
 
-```
+```python
 # Initialize dataset and table_name variables
 dataset = 'bluesky_social'
 table_name = "likes"
