@@ -140,7 +140,7 @@ In this analysis, we compared the query performance between accessing normal dat
 #### Query Execution
 1. Query on Normal Data
 
-```
+```python
 start = '2022-11-01'
 end = '2022-11-30'
 file_path_1 = r's3://arbiter.datasets/data/truthsocial_data/tweets_check/*.parquet'
@@ -149,7 +149,7 @@ query = f"""SELECT * FROM read_parquet('{file_path2}') WHERE created_at BETWEEN 
 
 2. Query on Partitioned Data
 
-```
+```python
 file_path = r's3://arbiter.datasets/partitioned-data/truthsocial_data/tweets_check/*/*/*.parquet'
 query = f"""SELECT * as tweets FROM read_parquet('{file_path}', hive_partitioning=1) WHERE year=2022 AND month=11;"""
 ```
