@@ -14,8 +14,9 @@ This guide provides step-by-step instructions on how to migrate data from BigQue
 
 ### Navigation to Project on GCP
 **Step 1:** Navigate to [Google Cloud Console](https://console.cloud.google.com/) & login
+
 **Step 2:** Switch to 'JournalismAI Parrot' project
-![BigQuery to S3 Data Migration Documentation (Copy) - Step 2](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b4afc91e-0e83-4ebd-870f-4555d85cb080)
+![BigQuery to S3 Data Migration Documentation - Step 2](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b4afc91e-0e83-4ebd-870f-4555d85cb080)
 
 ### Service Account Creation on GCP
 **Step 3:** Click "IAM & Admin"  
