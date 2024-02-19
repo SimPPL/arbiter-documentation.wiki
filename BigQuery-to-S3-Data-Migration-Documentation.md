@@ -39,23 +39,56 @@ This is an example of the JSON credentials file.
 
 ![BigQuery to S3 Data Migration - Step 6](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/8e61dc86-341b-4759-b311-36f24920680b)
 
-**Step 7:** Save the Base64 output for further use  
+**Step 7:** Save the Base64 output for further use
+This is an example of such an output.
 
 ![BigQuery to S3 Data Migration - Step 7](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/f5f7c42b-7a3e-4ae0-94b7-0e5a3def4692)
 
 ### Adding Secret to AWS
-⚠️ We have already created a "Big_Query_Service_Account_Key" for data migration.  
-**Step 8:** Navigate to [AWS Console](https://aws.amazon.com/console/) & login  
+⚠️ We have already created a "Big_Query_Service_Account_Key" for data migration.
+  
+**Step 8:** Navigate to [AWS Console](https://aws.amazon.com/console/) & login
+
 **Step 9:** Search for and open "Secrets Manager"  
+
+![BigQuery to S3 Data Migration - Step 10](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/32372ad8-a580-4111-a791-5a1b220d54f9)
+
 **Step 10:** Click "Store a new secret"  
+
+![BigQuery to S3 Data Migration - Step 10](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/d224e0a1-a5f7-450d-9013-01c051412e72)
+
 **Step 11:** Click "Other type of secret"  
+
+![BigQuery to S3 Data Migration - Step 11](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/76471921-6997-4249-9694-2dfcf4deba90)
+
 **Step 12:** Click on the text field under 'Key/value pairs' under 'key/value' tab & type "credentials"  
+
+![BigQuery to S3 Data Migration - Step 12](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/9376e6ef-dcdc-47eb-a0d6-8b540fd0f1c1)
+
 **Step 13:** Paste the base64 output from Step 7  
+
+![BigQuery to S3 Data Migration - Step 13](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/00cd39ae-d0b7-401b-81b7-fd9187a358dd)
+
 **Step 14:** Click "Next"  
+
+![BigQuery to S3 Data Migration - Step 14](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/6eb221b8-bead-4e07-b29e-b9a67d021906)
+
 **Step 15:** Click the "Secret name" field & name the secret appropriately  
+
+![BigQuery to S3 Data Migration - Step 15](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/25d6ef73-7995-4205-a2c5-63eeb624a33b)
+
 **Step 16:** Click "Next"  
+
+![BigQuery to S3 Data Migration - Step 16](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/52cec7d8-fa6f-4f99-8564-ec706f4a21fb)
+
 **Step 17:** Click "Next" again on the next page  
+
+![BigQuery to S3 Data Migration - Step 17](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/583c9aaa-9911-40f1-8bb7-9fa91357ffc9)
+
 **Step 18:** Click "Store"  
+
+![BigQuery to S3 Data Migration - Step 18](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/2067a7f6-c889-4414-af22-fd680bf319e2)
+
 
 ### Connection Creation on AWS Glue
 **Step 19:** On AWS Console, search for & open "AWS Glue"  
