@@ -104,6 +104,8 @@ Our EC2 instance is all setup and ready to host our backend server.
     5. Go to settings
     6. Look for `Deploy Keys` in the sidebar on the left
     7. Add the copied key here with an appropriate name
+   
+    You can read the [GitHub Documentation](https://docs.github.com/en/rest/deploy-keys/deploy-keys?apiVersion=2022-11-28) for more information on deploy keys
 
 With this the ssh keys have been setup for us to easily clone & pull new changes from our private repository
 
