@@ -12,6 +12,8 @@
 
 The instance is successfully created.
 
+***
+
 ### Connecting to the EC2 Instance
 
 1. Go to your EC2 dashboard
@@ -24,6 +26,8 @@ The instance is successfully created.
 8. Press enter
 
 Now you will be connected to the EC2 instance.
+
+***
 
 ### Setting up the EC2 Instance
 
@@ -61,22 +65,49 @@ Now you will be connected to the EC2 instance.
 
 Our EC2 instance is all setup and ready to host our backend server.
 
-### Setting up the backend server
+***
+
+### Setting up the SSH Key
 
 1. Connect to the EC2 instance using your terminal
-2. We need to first create a public private key pair for enabling ssh so as to pull new changes from github as our repository is private. To do this:
-    1. On EC2 run the ssh-keygen cmd to generate new key (Replace `example@example.com` with your own email used on github)
+2. We need to first create a public private key pair for enabling ssh so as to pull new changes from GitHub as our repository is private. To do this:
+    1. On EC2 run the ssh-keygen cmd to generate new key (Replace `example@example.com` with your own email used on GitHub)
         ```bash
         ssh-keygen -t rsa -b 4096 -C "example@example.com"
         ```
-    2. The above cmd will prompt you to enter the name for key,
+    2. The above cmd will prompt you to enter the name for key (replace `key_name` with the name you want to keep)
+        ```bash
+        ubuntu@ip1-2-3-4:~$ ssh-keygen -t rsa -b 4096 -C "examle@example.com"
+        Generating public/private rsa key pair.
+        Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): /home/ubuntu/.ssh/key_name
+        ```
     3. Start the ssh agent via the cmd
        ```bash
        eval "$(ssh-agent -s)"
-      ```
+       ```
+    4. Add the ssh key to the agent
+       ```bash
+       ssh-add ~/.ssh/id_ed25519
+       ```
+    You can refer to the [GitHub Documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent?platform=linux) for further reference
+3. We need to now add the public part of the key generated to GitHub:
+    1. On EC2 head to the .ssh folder
+        ``` bash
+        cd ~/.ssh
+        ```    
+    2. To view the public key run the cmd (Replace `key_name` with the actual name of the key created in the last step)
+        ```bash
+        cat key_name.pub
+        ```
+    3. Copy the output of the above cmd
+    4. Head to the [repository](https://github.com/SimPPL/arbiter-backend)
+    5. Go to settings
+    6. Look for `Deploy Keys` in the sidebar on the left
+    7. Add the copied key here with an appropriate name
 
-```
-ubuntu@ip1-2-3-4:~$ ssh-keygen -t rsa -b 4096 -C "examle@example.com"
-Generating public/private rsa key pair.
-Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): /home/ubuntu/.ssh/arbiter-backend_github
-```
+With this the ssh keys have been setup for us to easily clone & pull new changes from our private repository
+
+***
+
+### Hosting Backend Server on EC2
+
