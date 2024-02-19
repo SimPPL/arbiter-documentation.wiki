@@ -13,7 +13,7 @@ This guide provides step-by-step instructions on how to migrate data from BigQue
 ## Step-by-Step Guide
 
 ### Navigation to Project on GCP
-**Step 1:** Navigate to Google Cloud Console  
+**Step 1:** Navigate to Google Cloud Console(https://console.cloud.google.com/)
 **Step 2:** Login & switch to 'JournalismAI Parrot' project
 
 ### Service Account Creation on GCP
