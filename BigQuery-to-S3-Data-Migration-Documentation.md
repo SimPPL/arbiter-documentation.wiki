@@ -147,80 +147,78 @@ Here, we use the "Big_Query_Service_Account_Key" secret created for data migrati
 
 ![BigQuery to S3 Data Migration - Step 31](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/791fe628-957c-4ddb-b0b6-5b03baa9e411)
 
-**Step 32:** You can create a custom transfer job using "Visual ETL" or "Script editor"  
+⚠️ You can create a custom transfer job using **"Visual ETL"** or **"Script editor"**  
 
-![BigQuery to S3 Data Migration - Step 32a](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/67a7760f-f8df-4208-8677-ec32b21df80c)
-![BigQuery to S3 Data Migration - Step 32b](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/a6293bd4-5dcd-44c5-96a0-008a72339fdc)
-
-
-**Step 33:** Under 'Your Jobs', click on "truthsocial_data-transfer"  
+**Step 32:** Under 'Your Jobs', click on "truthsocial_data-transfer"  
 This is a script already created for migration. Few parameters need to be changed in the created script based on the dataset or table to be transferred. **Following steps will demonstrate this in detail.**  
 
-![BigQuery to S3 Data Migration - Step 33](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/19c572a2-07eb-43d2-85ac-4f9dd0e3b875)
+![BigQuery to S3 Data Migration - Step 32](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/19c572a2-07eb-43d2-85ac-4f9dd0e3b875)
 
-**Step 34:** Edit 'connectionName' for the GoogleBigQuery node, if you created a new connection
+**Step 33:** Edit 'connectionName' for the GoogleBigQuery node, if you created a new connection
 Else, let it be 'Big Query Connection' as shown.
 
-![BigQuery to S3 Data Migration - Step 34](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/627d9b56-0f7c-4f78-9cbf-1a09eed6075e)
+![BigQuery to S3 Data Migration - Step 33](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/627d9b56-0f7c-4f78-9cbf-1a09eed6075e)
 
-**Step 35:** Navigate to the Google Cloud Console  
+**Step 34:** Navigate to the Google Cloud Console  
 
-![BigQuery to S3 Data Migration - Step 35](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/e3bccea8-9b05-4327-9261-4f9fb73ca0f0)
+![BigQuery to S3 Data Migration - Step 34](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/278d360a-732e-4d0d-bcb7-07448016bfc1)
 
-**Step 36:** Search and open "BigQuery"  
 
-![BigQuery to S3 Data Migration - Step 36](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b061fad8-d27b-4739-ac14-88c6d50826ca)
+**Step 35:** Search and open "BigQuery"  
 
-**Step 37:** Click on the project name shown at the top 
+![BigQuery to S3 Data Migration - Step 35](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b061fad8-d27b-4739-ac14-88c6d50826ca)
+
+**Step 36:** Click on the project name shown at the top 
  
-![BigQuery to S3 Data Migration - Step 37](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/7ac0ec18-44dd-43a9-822b-e9711d86b9c6)
+![BigQuery to S3 Data Migration - Step 36](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/7ac0ec18-44dd-43a9-822b-e9711d86b9c6)
 
-**Step 38:** Copy the parent project ID for 'JournalismAI Parrot' project  
+**Step 37:** Copy the parent project ID for 'JournalismAI Parrot' project  
 The parent project ID is "infinite-rope-363317" in our case.  
 
-![BigQuery to S3 Data Migration - Step 38](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/9905c35e-d82a-478d-8757-22762e7071ba)
+![BigQuery to S3 Data Migration - Step 37](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/556fd9aa-5280-426f-bcdc-7f86474b14a4)
 
-**Step 39:** Paste the copied ID in the "parentProject" field in the script on AWS 
 
-![BigQuery to S3 Data Migration - Step 39](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b95c2a04-fb00-4e44-b048-c071c41a839f)
+**Step 38:** Paste the copied ID in the "parentProject" field in the script on AWS 
 
-**Step 40:** Go back to GCP & copy the name of the dataset to be transferred  
+![BigQuery to S3 Data Migration - Step 38](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b95c2a04-fb00-4e44-b048-c071c41a839f)
+
+**Step 39:** Go back to GCP & copy the name of the dataset to be transferred  
 Here "bluesky_social" is the dataset name.  
 
-![BigQuery to S3 Data Migration - Step 40](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/1a38c7af-b75b-4512-859e-a21b6f5629b0)
+![BigQuery to S3 Data Migration - Step 39](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/1a38c7af-b75b-4512-859e-a21b6f5629b0)
 
-**Step 41:** Paste the dataset's name under 'connection_options' for the BiqQuery Node in the AWS Glue Script
+**Step 40:** Paste the dataset's name under 'connection_options' for the BiqQuery Node in the AWS Glue Script
   
-![BigQuery to S3 Data Migration - Step 41](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/ab84cf0c-460c-4df2-895f-332f9bc46573)
+![BigQuery to S3 Data Migration - Step 40](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/ab84cf0c-460c-4df2-895f-332f9bc46573)
 
-**Step 42:** Paste the dataset's name under 'connection_options' for the S3 Node in the AWS Glue Script  
+**Step 41:** Paste the dataset's name under 'connection_options' for the S3 Node in the AWS Glue Script  
 The folder structure depicted is that of the S3 bucket, in the manner which is currently being followed. The path can be customized as required.  
 
-![BigQuery to S3 Data Migration - Step 42](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/a5895194-d7e4-47b5-a2b3-09098a1fdda1)
+![BigQuery to S3 Data Migration - Step 41](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/a5895194-d7e4-47b5-a2b3-09098a1fdda1)
 
-**Step 43:** On GCP, copy the table names under the dataset to be transferred  
+**Step 42:** On GCP, copy the table names under the dataset to be transferred  
 Here "blocks", "follows", etc. are the table names.  
 
-![BigQuery to S3 Data Migration - Step 43](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/aaa63ecc-9cd5-4abd-b5f4-25b22c11d843)
+![BigQuery to S3 Data Migration - Step 42](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/aaa63ecc-9cd5-4abd-b5f4-25b22c11d843)
 
-**Step 44:** Paste copied table names into the "table_names" array  
+**Step 43:** Paste copied table names into the "table_names" array  
 
-![BigQuery to S3 Data Migration - Step 44](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/4fb83d2d-7471-49dc-877e-adb97314d9b9)
+![BigQuery to S3 Data Migration - Step 43](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/4fb83d2d-7471-49dc-877e-adb97314d9b9)
 
-**Step 45:** Click "Save"  
+**Step 44:** Click "Save"  
 
-![BigQuery to S3 Data Migration - Step 45](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/aba6aa5c-0f05-450e-b484-be42724fc4c1)
+![BigQuery to S3 Data Migration - Step 44](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/c7f86bfd-f8d6-4473-9728-76484390b705)
 
-**Step 46:** Click "Run"  
+**Step 45:** Click "Run"  
 
-![BigQuery to S3 Data Migration - Step 46](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/82b48af7-0323-4d57-bb50-934b090fe993)
+![BigQuery to S3 Data Migration - Step 45](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/112cb94f-98d1-46c1-a0ac-e25fc3411a8a)
 
-**Step 47:** Click "Run details" to view the logs of the running job
+**Step 46:** Click "Run details" to view the logs of the running job
 
-![BigQuery to S3 Data Migration - Step 47](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/fcff5d34-2a4c-401d-9bf4-fee9d170ea3b)
+![BigQuery to S3 Data Migration - Step 46](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/52acdab3-5a37-434d-9348-170621bd8f0c)
 
 ## Resources
 - [Transfer Data from BigQuery to S3 with AWS Glue on YouTube](https://youtu.be/vJbkine2vEU?si=qcBorHs-jQZleBIV)
 
 **PDF of Scribe Documentation of the above steps**:
-[BigQuery to S3 Data Migration Documentation.pdf](https://github.com/SimPPL/arbiter-project-tracking/files/14331455/BigQuerytoS3DataMigrationDocumentation.pdf)
+[BigQuerytoS3DataMigrationDocumentation.pdf](https://github.com/SimPPL/arbiter-project-tracking/files/14331645/BigQuerytoS3DataMigrationDocumentation.pdf)
