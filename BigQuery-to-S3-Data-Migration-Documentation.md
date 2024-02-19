@@ -1,5 +1,3 @@
-# BigQuery to S3 Data Migration Documentation
-
 ## Introduction
 This guide provides step-by-step instructions on how to migrate data from BigQuery to S3. It covers setting up the necessary credentials, storing them securely in AWS Secrets Manager, creating an AWS Glue connection, and using AWS Glue to create a transfer job. The guide also includes details on customizing the transfer script and provides a link to a video resource for further assistance.
 
