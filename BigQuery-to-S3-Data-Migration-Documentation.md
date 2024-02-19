@@ -23,19 +23,24 @@ This guide provides step-by-step instructions on how to migrate data from BigQue
 ⚠️ Service Account on GCP & Secret on AWS have already been created for Arbiter Data Migration. Can skip to **Step 30**. 
  
 **Step 3:** Click "IAM & Admin"
+
 ![BigQuery to S3 Data Migration - Step 3](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/49bb6d98-993e-40d1-acb0-fa99eb0876e0)
 
 **Step 4:** Create a service account with BigQuery access & store the JSON credentials file
+
 ![BigQuery to S3 Data Migration - Step 4](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/2ed88d5d-db8b-4d9f-afed-1fa20eb0f32b)
 
 **Step 5:** Copy the contents of this file  
 This is an example of the JSON credentials file.
+
 ![BigQuery to S3 Data Migration - Step 5](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/93a4a63b-0904-46fd-b9ca-979b8d467f23)
 
 **Step 6:** Navigate to [https://toolbox.googleapps.com/apps/encode_decode](https://toolbox.googleapps.com/apps/encode_decode) & paste the contents of the file. Convert it to Base64 format.
+
 ![BigQuery to S3 Data Migration - Step 6](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/8e61dc86-341b-4759-b311-36f24920680b)
 
 **Step 7:** Save the Base64 output for further use  
+
 ![BigQuery to S3 Data Migration - Step 7](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/f5f7c42b-7a3e-4ae0-94b7-0e5a3def4692)
 
 ### Adding Secret to AWS
