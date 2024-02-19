@@ -25,7 +25,7 @@ This guide provides step-by-step instructions on how to migrate data from BigQue
 
 ### Adding Secret to AWS
 ⚠️ We have already created a "Big_Query_Service_Account_Key" for data migration.  
-**Step 8:** Navigate to [https://aws.amazon.com/console/](https://aws.amazon.com/console/) & login  
+**Step 8:** Navigate to [AWS Console](https://aws.amazon.com/console/) & login  
 **Step 9:** Search for and open "Secrets Manager"  
 **Step 10:** Click "Store a new secret"  
 **Step 11:** Click "Other type of secret"  
