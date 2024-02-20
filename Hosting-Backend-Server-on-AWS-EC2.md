@@ -87,9 +87,9 @@ Our EC2 instance is all setup and ready to host our backend server.
        ```bash
        eval "$(ssh-agent -s)"
        ```
-    4. Add the ssh key to the agent
+    4. Add the ssh key to the agent (Replace `key_name` with the actual name of the key created in the above steps)
        ```bash
-       ssh-add ~/.ssh/id_ed25519
+       ssh-add ~/.ssh/key_name
        ```
     You can refer to the [GitHub Documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent?platform=linux) for further reference
 3. We need to now add the public part of the key generated to GitHub:
@@ -97,7 +97,7 @@ Our EC2 instance is all setup and ready to host our backend server.
         ``` bash
         cd ~/.ssh
         ```    
-    2. To view the public key run the cmd (Replace `key_name` with the actual name of the key created in the last step)
+    2. To view the public key run the cmd (Replace `key_name` with the actual name of the key created in the above steps)
         ```bash
         cat key_name.pub
         ```
