@@ -140,15 +140,19 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
 ### Supervisor & Gunicorn Configuration
 
 1. Connect to the EC2 instance using your terminal
-2. ```bash
+2. Navigate to the to the directory where Supervisor configuration files are stored
+   ```bash
    cd /etc/supervisor/conf.d/
    ```
-3. ```bash
+3. Create a new configuration file named "gunicorn.conf"
+   ```bash
    sudo touch gunicorn.conf
    ```
-4. ```bash
+4. Open the "gunicorn.conf" file for editing using the Nano text editor
+   ```bash
    sudo nano gunicorn.conf
    ```
+   Copy paste the following code in the config file
    ```
    [program:gunicorn]
    directory=/home/ubuntu/arbiter-backend/arbiter
@@ -161,16 +165,20 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
    [group:guni]
    programs:gunicorn
    ```
-5. ```bash
+5. Create a new directory named "gunicorn" under "/var/log"
+   ```bash
    sudo mkdir /var/log/gunicorn
    ```
-6. ```bash
+6. Instruct Supervisor to re-read its configuration files, refreshing the list of available programs and updating its internal state accordingly
+   ```bash
    sudo supervisorctl reread
    ```
-7. ```bash
+7. Update Supervisor's configuration based on any changes made, ensuring that new programs are started and stopped as necessary
+   ```bash
    sudo supervisorctl update
    ```
-8. ```bash
+8. Display the status of all Supervisor-managed programs, showing whether they are running, stopped, or in an error state
+   ```bash
    sudo supervisorctl status
    ```
 
