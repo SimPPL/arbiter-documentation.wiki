@@ -164,7 +164,7 @@ Else, let it be 'Big Query Connection' as shown.
 
 **Step 35:** Search and open "BigQuery"  
 
-![BigQuery to S3 Data Migration - Step 35](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/b061fad8-d27b-4739-ac14-88c6d50826ca)
+![BigQuery to S3 Data Migration - Step 35](https://github.com/SimPPL/arbiter-project-tracking/assets/66885378/4f0fcb94-b980-449a-9b72-28eaa10dea6f)
 
 **Step 36:** Click on the project name shown at the top 
  
