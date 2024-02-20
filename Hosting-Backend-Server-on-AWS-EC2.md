@@ -75,11 +75,13 @@ Our EC2 instance is all setup and ready to host our backend server.
         ```bash
         ssh-keygen -t rsa -b 4096 -C "example@example.com"
         ```
-    2. The above cmd will prompt you to enter the name for key (replace `key_name` with the name you want to keep)
+    2. The above cmd will prompt you to enter a name for the key, press enter and let it be the default name. Then you will get a prompt to keep a passphrase, keep it empty
         ```bash
-        ubuntu@ip1-2-3-4:~$ ssh-keygen -t rsa -b 4096 -C "examle@example.com"
+        ubuntu@ip1-2-3-4:~$ ssh-keygen -t rsa -b 4096 -C "example@example.com"
         Generating public/private rsa key pair.
-        Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): /home/ubuntu/.ssh/key_name
+        Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): 
+        Enter passphrase (empty for no passphrase): 
+        Enter same passphrase again: 
         ```
     3. Start the ssh agent via the cmd
        ```bash
