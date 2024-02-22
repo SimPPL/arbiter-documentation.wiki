@@ -213,7 +213,7 @@ The allocated IP address will help in making the backend server accessible via t
    user root;
    ```
 4. ```bash
-   cd /sites-available
+   cd sites-available
    ```
 5. Create a new config file
    ```bash
@@ -245,7 +245,7 @@ The allocated IP address will help in making the backend server accessible via t
    ```
 9. To make the server live on nginx run
    ```bash
-   sudo ln django.cong /etc/nginx/sites-enabled
+   sudo ln django.conf /etc/nginx/sites-enabled
    ```
 10. Finally restart nginx with the cmd
     ```bash
