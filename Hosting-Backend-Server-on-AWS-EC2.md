@@ -144,15 +144,15 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
    ```bash
    cd /etc/supervisor/conf.d/
    ```
-3. Create a new configuration file named "gunicorn.conf"
+3. Create a new configuration file named `gunicorn.conf`
    ```bash
    sudo touch gunicorn.conf
    ```
-4. Open the "gunicorn.conf" file for editing using the Nano text editor
+4. Open the `gunicorn.conf` file for editing using the Nano text editor
    ```bash
    sudo nano gunicorn.conf
    ```
-   Copy paste the following code in the config file
+   Copy paste the following code in the config file, then press `ctrl + o` to save the file, press `enter` when asked for the file name & lastly press `ctrl + x` to exit the editor
    ```
    [program:gunicorn]
    directory=/home/ubuntu/arbiter-backend/arbiter
@@ -165,7 +165,7 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
    [group:guni]
    programs:gunicorn
    ```
-5. Create a new directory named "gunicorn" under "/var/log"
+5. Create a new directory named `gunicorn` under `/var/log` for logging related to the backend server
    ```bash
    sudo mkdir /var/log/gunicorn
    ```
@@ -189,3 +189,58 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
 ***
 
 ### Nginx Configuration
+1. Connect to the EC2 instance using your terminal
+2. Navigate to the to the directory where Nginx configuration files are stored
+   ```bash
+   cd /etc/nginx
+   ```
+2. Open the `nginx.conf` file for editing using the Nano text editor
+   ```bash
+   sudo nano nginx.conf
+   ```
+3. Replace the user on the first line from `www-data` to `root` as shown below, then press `ctrl + o` to save the file, press `enter` when asked for the file name & lastly press `ctrl + x` to exit the editor
+   ```
+   user root;
+   ```
+4. ```bash
+   cd /sites-available
+   ```
+5. Create a new config file
+   ```bash
+   sudo touch django.conf
+   ```
+6. Edit the newly created config file
+   ```bash
+   sudo nano django.conf
+   ```
+7. Copy paste the following code in the config file. Replace the `ip_Address` on the third line with the IP address obtained above, then press `ctrl + o` to save the file, press `enter` when asked for the file name & lastly press `ctrl + x` to exit the editor
+   ```
+   server{
+	   listen 80;
+	   server_name ip_address;
+
+	   location / {
+		   include proxy_params;
+		   proxy_pass http://unix:/home/ubuntu/arbiter-backend/arbiter/app.sock;
+
+		   proxy_connect_timeout 10s;
+                   proxy_read_timeout 120s;
+                   proxy_send_timeout 120s;
+	   }
+   }
+   ```
+8. Check if the config file was written correctly with the cmd
+   ```bash
+   sudo nginx -t
+   ```
+9. To make the server live on nginx run
+   ```bash
+   sudo ln django.cong /etc/nginx/sites-enabled
+   ```
+10. Finally restart nginx with the cmd
+    ```bash
+    sudo service nginx restart
+    ```
+ The backend server should now be accessible using the IP address obtained above. 
+
+***
