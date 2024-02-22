@@ -34,7 +34,7 @@ Now you will be connected to the EC2 instance.
 1. Connect to the EC2 instance using your terminal
 2. Run the cmd 
     ```bash
-    sudo apt update && sudo apt upgrade
+    sudo apt update && sudo apt -y upgrade
     ```
 3. Press enter if any prompts pop up
 4. This cmd updated the entire system 
@@ -48,7 +48,7 @@ Now you will be connected to the EC2 instance.
     ```
 6. Run the cmd (Press enter if any prompts pop up)
     ```bash
-    sudo apt install -y python3-env
+    sudo apt install -y python3-venv
     ```
 7. Create a virtual environment using the cmd 
     ```bash
