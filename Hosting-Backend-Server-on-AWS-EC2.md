@@ -186,6 +186,16 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
 
 ### Assigning IP Address
 
+1. Head to your AWS Console
+2. Search for `Elastic IPs`
+3. Click on `Allocate Elastic IP address` on the top right & follow the prompts
+4. On the Elastic IPs console select the IP address that was allocated to you in the above step
+5. Click on the `Actions` button on the left of `Allocate Elastic IP address` button
+6. Select the `Associate Elastic IP address` option
+7. Follow the prompts and assign the IP address to the EC2 instance created in the above steps
+
+The allocated IP address will help in making the backend server accessible via the internet.
+
 ***
 
 ### Nginx Configuration
