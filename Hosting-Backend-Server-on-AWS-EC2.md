@@ -254,3 +254,6 @@ With this the ssh keys have been setup for us to easily clone & pull new changes
  The backend server should now be accessible using the IP address obtained above. 
 
 ***
+
+⚠️ **NOTE:** The backend server hosted on AWS EC2 using this documentation operates over **HTTP**. 
+For enhanced security and encryption of data transmission, implementing HTTPS requires the installation of SSL/TLS certificates on the server, which is not covered in this guide.
