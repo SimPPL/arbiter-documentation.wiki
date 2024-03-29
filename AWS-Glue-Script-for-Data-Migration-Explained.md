@@ -1,3 +1,5 @@
+This script automates the process of extracting data from Google BigQuery tables and storing it in Amazon S3 for further analysis or storage.
+
 ### Importing Libraries
 ```python
 import sys
@@ -68,5 +70,3 @@ The DynamicFrame obtained from Google BigQuery is then written to Amazon S3 usin
 job.commit()
 ```
 Finally, the job is committed, indicating that all processing and writing tasks have been completed for the current iteration.
-
-This script automates the process of extracting data from Google BigQuery tables and storing it in Amazon S3 for further analysis or storage.
