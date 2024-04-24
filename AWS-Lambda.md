@@ -18,54 +18,61 @@ Some of the errors I faced are as follows -
 
 1. Python Version Error
 
-I configured zappa to use Python 3.9 as shown in the tutorial I was following, but the django application I was trying to deploy was using a more recent version of python. I updated zappa settings to use Python 3.12, which is the most recent stable version of Python, but Lambda does not support Python 3.12 yet. Using Python 3.11 solved this issue.
+    I configured zappa to use Python 3.9 as shown in the tutorial I was following, but the django application I was trying to deploy was using a more recent version of python. I updated zappa settings to use Python 3.12, which is the most recent stable version of Python, but Lambda does not support Python 3.12 yet. Using Python 3.11 solved this issue.
 
 2. Permission Error
 
-  Make sure the AWS Access Keys you are using have Lambda & Cloudformation permissions.
+    Make sure the AWS Access Keys you are using have Lambda & Cloudformation permissions.
 
 3. Size Limit Exceeded Error
 
-  Lambda has a max limit of 260MB for the entire codebase including all the packages. Our project was exceeding this limit. To overcome this issue you can enable the `slim_handler` option in the zappa settings, so as to compress the project and bring it below 260MB.
+    Lambda has a max limit of 260MB for the entire codebase including all the packages. Our project was exceeding this limit. To overcome this issue you can enable the `slim_handler` option in the zappa settings, so as to compress the project and bring it below 260MB.
 
 4. This is the error I am currently stuck at. The error is as follows -
 
-```
-Error: Warning! Status check on the deployed lambda failed. A GET request to '/' yielded a 502 response code.
-Deploying API Gateway..
-Waiting for lambda function [arbiter-production] to be updated...
-Error: Process completed with exit code 1.
-```
+    ```shell
+    Error: Warning! Status check on the deployed lambda failed. A GET request to '/' yielded a 502 response code.
+    Deploying API Gateway..
+    Waiting for lambda function [arbiter-production] to be updated...
+    Error: Process completed with exit code 1.
+    ```
 
+GitHub Repository - https://github.com/SimPPL/arbiter-backend/tree/deploy/aws-lambda
 
-GitHub Repository - https://github.com/SimPPL/arbiter-backend/tree/deploy/aws-lambda 
 Deployment Errors - https://github.com/SimPPL/arbiter-backend/actions 
-Inputs from Rohan
-Provided a yaml template to understand how lambda functions are deployed and gateways are configured
-Only current solution for using streamed responses is with a Node.js x Django setup, which uses .py.vhl
-Vhl gives access to endpoints
-Use them in node.js to apply streamed responses further
-Awaiting further inputs from Rohan
-How are handler files configured?
-How to setup Node + python environment synchronously?
-Understand how Zappa works
-Our Inference
-Our APIs return responses over 6MB ∴ Streamed Responses to be configured
-Streamed responses are compatible only with Node.js 
+
+## Inputs from Rohan
+1. Provided a yaml template to understand how lambda functions are deployed and gateways are configured.
+2. Only current solution for using streamed responses is with a Node.js x Django setup, which uses .py.vhl. Vhl gives access to endpoints. Use them in node.js to apply streamed responses further
+
+## Awaiting further inputs from Rohan
+1. How are handler files configured?
+2. How to setup Node + python environment synchronously?
+3. Understand how Zappa works
+
+## Our Inference
+Our APIs return responses over 6MB, ∴ Streamed Responses to be configured. Streamed responses are compatible only with Node.js,
 ∴ 2 ways to go about it -
-Node.js x Django synchronous setup required
-Custom Python Environment setup required
-		Both of these methods are currently blockers
+1. Node.js x Django synchronous setup required
+2. Custom Python Environment setup required
 
+Both of these methods are currently blockers
 
-Given the stage the project is in, migration of backend deployment from EC2 t2.micro to AWS Lambda entails the need to setup a Node.js server from scratch, along with handler file configurations by the backend team for each specific API endpoint and modifying the integration by the frontend team, making it a team-wide endeavour. 
-Also to be noted that this process must be followed for every new API endpoint to be created in the future. 
+Given the stage the project is in, migration of backend deployment from EC2 t2.micro to AWS Lambda entails the need to setup a Node.js server from scratch, along with handler file configurations by the backend team for each specific API endpoint and modifying the integration by the frontend team, making it a team-wide endeavour. Also to be noted that this process must be followed for every new API endpoint to be created in the future. 
+
 Hence it is infeasible to be implemented within the scope of the given project.
-Resources
+
+## Resources
 [What is AWS Lambda? - AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
+
 [Configuring a Lambda function to stream responses](https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html)
+
 [Building a custom runtime for AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html)
+
 [What happens inside an AWS Lambda | AntStack](https://www.antstack.com/blog/what-happens-inside-an-aws-lambda/)
+
 [Building a custom runtime on AWS Lambda | AntStack](https://www.antstack.com/blog/building-a-custom-runtime-on-aws-lambda/)
+
 [Streaming Amazon Bedrock with AWS Lambda on a custom python runtime | AntStack](https://www.antstack.com/blog/streaming-amazon-bedrock-with-aws-lambda-on-a-custom-python-runtime/)
+
 [Deploy Django projects to AWS lambda using Zappa and Github Action](https://www.youtube.com/watch?v=xHUDcIzAOIw&pp=ygUbZGphbmdvIHphcHBhIGdpdGh1YiBhY3Rpb25z)
