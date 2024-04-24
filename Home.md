@@ -7,10 +7,6 @@
 - [Hive Partitioning](https://github.com/SimPPL/arbiter-documentation/wiki/Hive-Partitioning)
 - [Hosting Backend Server on AWS EC2](https://github.com/SimPPL/arbiter-documentation/wiki/Hosting-Backend-Server-on-AWS-EC2)
 
-## Backend
-
-## Frontend
-
 
 
 
