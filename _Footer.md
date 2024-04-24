@@ -1,7 +1,7 @@
 ### Contributors
 
-[Kunal C.](!https://github.com/blackchapel)
+[Kunal C.](https://github.com/blackchapel)
 
-[Vidhita Pai](!https://github.com/vidhitapai)
+[Vidhita Pai](https://github.com/vidhitapai)
 
-[Rosita D'mello](!https://github.com/rosita-dmello)
+[Rosita D'mello](https://github.com/rosita-dmello)
